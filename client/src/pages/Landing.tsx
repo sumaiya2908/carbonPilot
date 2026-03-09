@@ -79,7 +79,7 @@ export default function Landing() {
               <div className="bg-primary/10 p-2 rounded-xl text-primary">
                 <Leaf className="w-6 h-6" />
               </div>
-              <span className="font-display font-bold text-xl text-foreground">Carbon Pilot</span>
+              <span className="font-display font-bold text-xl text-foreground">CarbonOps</span>
             </div>
             
             {/* Desktop Nav */}
@@ -145,7 +145,7 @@ export default function Landing() {
             </motion.h1>
             
             <motion.p variants={fadeIn} className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              This platform helps consultants and companies collect activity data, apply emission factors, calculate Scope 1, Scope 2, and Scope 3 emissions, and generate carbon footprint reports — all in one place.
+              CarbonOps helps consultants and companies collect activity data, apply emission factors, calculate Scope 1, Scope 2, and Scope 3 emissions, and generate carbon footprint reports — all in one platform.
             </motion.p>
             
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -219,7 +219,7 @@ export default function Landing() {
             <motion.div variants={fadeIn}>
               <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Carbon accounting is still spreadsheet-driven</h2>
               <p className="text-lg text-muted-foreground mb-8">
-                Most ESG consultants and companies rely on spreadsheets and manual processes. The result: scattered data, inconsistent calculations, and hours of manual work.
+                Most carbon footprint assessments are still managed in spreadsheets. Consultants collect data from multiple sources, apply emission factors manually, and spend hours preparing reports. As reporting requirements increase, these manual workflows become difficult to manage.
               </p>
               
               <ul className="space-y-4">
@@ -279,7 +279,7 @@ export default function Landing() {
           >
             <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">One centralized workspace for carbon accounting</h2>
             <p className="text-xl text-background/80 mb-12">
-              Carbon Pilot replaces spreadsheet-based workflows with a centralized platform where emissions data, emission factors, and reports can be managed in one place. Simple. Practical. Reliable.
+              CarbonOps replaces spreadsheet-based workflows with a centralized workspace where emissions data, emission factors, and reports can be managed in one place.
             </p>
           </motion.div>
         </div>
@@ -289,8 +289,8 @@ export default function Landing() {
       <section id="features" className="py-24 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Built for your carbon accounting workflow</h2>
-            <p className="text-lg text-muted-foreground">Everything you need to measure, manage, and report on emissions.</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Core capabilities</h2>
+            <p className="text-lg text-muted-foreground">The tools you need to measure and report emissions accurately.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -340,45 +340,108 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Measurement to Decarbonisation Section */}
+      {/* Workflow Section */}
+      <section className="py-24 bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">How CarbonOps fits into your workflow</h2>
+            <p className="text-lg text-muted-foreground">Carbon accounting should be straightforward. CarbonOps organizes the process from data collection to reporting in a structured workflow.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+            <WorkflowStep 
+              number={1}
+              title="Collect activity data"
+              description="Upload energy, fuel, travel, and procurement data from spreadsheets or operational systems."
+              delay={0.1}
+            />
+            <WorkflowStep 
+              number={2}
+              title="Apply emission factors"
+              description="The platform automatically applies emission factors based on region, category, and reporting year."
+              delay={0.2}
+            />
+            <WorkflowStep 
+              number={3}
+              title="Calculate emissions"
+              description="Generate Scope 1, Scope 2, and Scope 3 emissions aligned with GHG Protocol."
+              delay={0.3}
+            />
+            <WorkflowStep 
+              number={4}
+              title="Generate reports"
+              description="Create structured carbon footprint reports ready for sustainability reporting and client delivery."
+              delay={0.4}
+            />
+            <WorkflowStep 
+              number={5}
+              title="Identify opportunities"
+              description="Understand emission hotspots and explore decarbonisation opportunities."
+              delay={0.5}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* From Measurement to Decarbonisation Section */}
       <section className="py-24 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">From measurement to decarbonisation</h2>
-            <p className="text-lg text-muted-foreground">Once emissions are calculated, understand where reductions can happen and track progress toward your goals.</p>
+            <p className="text-lg text-muted-foreground">Once emissions are measured, the platform helps identify reduction opportunities.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <FeatureCard 
               icon={<TrendingUp className="w-6 h-6 text-primary" />}
-              title="Identify Hotspots"
-              description="Identify emission hotspots across operations with detailed breakdowns."
+              title="Identify hotspots"
+              description="Identify emission hotspots across operations."
               delay={0.1}
             />
             <FeatureCard 
               icon={<Zap className="w-6 h-6 text-primary" />}
-              title="Reduction Opportunities"
-              description="Highlight high-impact reduction opportunities based on your emissions profile."
+              title="Reduction opportunities"
+              description="Highlight high-impact reduction opportunities."
               delay={0.2}
             />
             <FeatureCard 
               icon={<BarChart3 className="w-6 h-6 text-primary" />}
-              title="Compare Over Time"
-              description="Compare emissions across reporting periods to track trends."
+              title="Compare over time"
+              description="Compare emissions across reporting periods."
               delay={0.3}
             />
             <FeatureCard 
               icon={<CheckCircle2 className="w-6 h-6 text-primary" />}
-              title="Track Progress"
-              description="Track progress toward reduction targets and monitor impact initiatives."
+              title="Track progress"
+              description="Track progress toward reduction targets."
               delay={0.4}
             />
           </div>
         </div>
       </section>
 
+      {/* Built by Neucem Section */}
+      <section className="py-16 bg-primary/5 border-y border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="text-center"
+          >
+            <motion.h3 variants={fadeIn} className="text-lg font-semibold text-primary mb-4">
+              Built by Neucem
+            </motion.h3>
+            <motion.p variants={fadeIn} className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              CarbonOps is developed by the engineering team at Neucem, an AI and software solutions company focused on building scalable digital platforms. The platform combines carbon accounting workflows with modern software infrastructure to simplify emissions tracking and reporting.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Audience Section */}
-      <section id="audience" className="py-24 bg-secondary/30">
+      <section id="audience" className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-center">Built for climate leaders</h2>
@@ -387,18 +450,18 @@ export default function Landing() {
           <div className="grid md:grid-cols-3 gap-8">
             <AudienceCard 
               title="ESG Consultants"
-              items={["Manage multiple client carbon inventories", "Streamline reporting workflows", "Standardize carbon accounting methodology"]}
+              items={["Manage carbon accounting for multiple client organizations", "Streamline reporting workflows", "Standardize carbon accounting methodology"]}
               delay={0.1}
             />
             <AudienceCard 
               title="Sustainability Advisors"
-              items={["Analyze emissions data effectively", "Support reduction strategies with data", "Track impact of sustainability initiatives"]}
+              items={["Analyze emissions data and support reduction strategies", "Identify high-impact reduction opportunities", "Track impact of sustainability initiatives"]}
               delay={0.2}
               featured
             />
             <AudienceCard 
               title="Companies / SMEs"
-              items={["Track emissions internally", "Collaborate with consultants", "Prepare for ESG reporting"]}
+              items={["Track emissions internally", "Collaborate with external consultants", "Prepare for ESG reporting and disclosure"]}
               delay={0.3}
             />
           </div>
@@ -421,7 +484,7 @@ export default function Landing() {
               Join early access
             </h2>
             <p className="text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto">
-              Carbon Pilot is currently in development. Early users help shape the product and get access before the full launch. Join the waitlist if you're a consultant or company ready to simplify your carbon accounting.
+              CarbonOps is currently being developed. Early users help shape the product and get access before the full launch. If you're a consultant or company ready to simplify your carbon accounting, join the waitlist.
             </p>
 
             <WaitlistForm />
@@ -445,15 +508,37 @@ export default function Landing() {
       <footer className="bg-foreground py-12 text-center text-background/60">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Leaf className="w-5 h-5 text-primary" />
-          <span className="font-display font-bold text-xl text-background">Carbon Pilot</span>
+          <span className="font-display font-bold text-xl text-background">CarbonOps</span>
         </div>
-        <p>© {new Date().getFullYear()} Carbon Pilot. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} CarbonOps. All rights reserved.</p>
       </footer>
     </div>
   );
 }
 
 // Sub-components
+
+function WorkflowStep({ number, title, description, delay }: { number: number, title: string, description: string, delay: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay }}
+      className="relative"
+    >
+      <div className="bg-card border border-border rounded-2xl p-6 h-full">
+        <div className="flex items-center gap-4 mb-4">
+          <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold font-display flex-shrink-0">
+            {number}
+          </div>
+          <h3 className="text-lg font-bold font-display text-foreground">{title}</h3>
+        </div>
+        <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+      </div>
+    </motion.div>
+  );
+}
 
 function FeatureCard({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) {
   return (
