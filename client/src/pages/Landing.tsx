@@ -16,7 +16,10 @@ import {
   Menu,
   X,
   Globe2,
-  Users
+  Users,
+  Zap,
+  TrendingUp,
+  Lock
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -76,7 +79,7 @@ export default function Landing() {
               <div className="bg-primary/10 p-2 rounded-xl text-primary">
                 <Leaf className="w-6 h-6" />
               </div>
-              <span className="font-display font-bold text-xl text-foreground">CarbonOps</span>
+              <span className="font-display font-bold text-xl text-foreground">Carbon Pilot</span>
             </div>
             
             {/* Desktop Nav */}
@@ -138,11 +141,11 @@ export default function Landing() {
             </motion.div>
             
             <motion.h1 variants={fadeIn} className="text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-foreground tracking-tight leading-[1.1] mb-6">
-              Carbon Accounting Platform for <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Consultants and Companies</span>
+              Carbon accounting <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">without spreadsheets</span>
             </motion.h1>
             
             <motion.p variants={fadeIn} className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              Stop fighting messy spreadsheets. Streamline your workflow from data collection to Scope 1, 2, and 3 calculations and automated reporting.
+              This platform helps consultants and companies collect activity data, apply emission factors, calculate Scope 1, Scope 2, and Scope 3 emissions, and generate carbon footprint reports — all in one place.
             </motion.p>
             
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -170,6 +173,39 @@ export default function Landing() {
         <div className="absolute bottom-0 right-0 translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-accent/5 rounded-full blur-3xl -z-10 mix-blend-multiply"></div>
       </section>
 
+      {/* Credibility Section */}
+      <section className="py-16 bg-primary/5 border-y border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="text-center"
+          >
+            <motion.h3 variants={fadeIn} className="text-lg font-semibold text-primary mb-4">
+              Built around recognized carbon accounting standards
+            </motion.h3>
+            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-6 text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-primary" />
+                Aligned with the GHG Protocol framework
+              </span>
+              <span className="hidden sm:inline text-border">•</span>
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-primary" />
+                Supports Scope 1, Scope 2, and Scope 3 calculations
+              </span>
+              <span className="hidden sm:inline text-border">•</span>
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-primary" />
+                Designed for consultants and sustainability teams
+              </span>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Problem Section */}
       <section id="problem" className="py-24 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -181,17 +217,17 @@ export default function Landing() {
             className="grid lg:grid-cols-2 gap-16 items-center"
           >
             <motion.div variants={fadeIn}>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Carbon accounting today is broken</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Carbon accounting is still spreadsheet-driven</h2>
               <p className="text-lg text-muted-foreground mb-8">
-                Most ESG consultants and companies rely on a fragile web of messy spreadsheets, manual data entry, and fragmented emission factor databases.
+                Most ESG consultants and companies rely on spreadsheets and manual processes. The result: scattered data, inconsistent calculations, and hours of manual work.
               </p>
               
               <ul className="space-y-4">
                 {[
-                  "Prone to calculation errors and broken formulas",
-                  "Scattered data across multiple departments",
-                  "Outdated emission factors causing inaccuracies",
-                  "Hours wasted manually formatting reports"
+                  "Calculation errors caused by complex spreadsheets",
+                  "Data scattered across different teams and files",
+                  "Emission factors that are outdated or inconsistent",
+                  "Hours spent formatting and preparing reports"
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <XCircle className="w-6 h-6 text-destructive flex-shrink-0 mt-0.5" />
@@ -241,9 +277,9 @@ export default function Landing() {
             variants={fadeIn}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">The Centralized Solution</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">One centralized workspace for carbon accounting</h2>
             <p className="text-xl text-background/80 mb-12">
-              CarbonOps replaces spreadsheet chaos with a unified platform. Collect data, apply verifiable emission factors, and generate audit-ready reports from one place.
+              Carbon Pilot replaces spreadsheet-based workflows with a centralized platform where emissions data, emission factors, and reports can be managed in one place. Simple. Practical. Reliable.
             </p>
           </motion.div>
         </div>
@@ -253,46 +289,89 @@ export default function Landing() {
       <section id="features" className="py-24 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Everything you need to measure impact</h2>
-            <p className="text-lg text-muted-foreground">Purpose-built tools for accurate, scalable carbon accounting.</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Built for your carbon accounting workflow</h2>
+            <p className="text-lg text-muted-foreground">Everything you need to measure, manage, and report on emissions.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <FeatureCard 
               icon={<Users className="w-6 h-6 text-primary" />}
               title="Multi-Client Workspace"
-              description="Built for consultants. Manage dozens of clients from a single dashboard with secure data isolation."
+              description="Consultants can manage carbon accounting for multiple organizations from one dashboard."
               delay={0.1}
             />
             <FeatureCard 
               icon={<BarChart3 className="w-6 h-6 text-primary" />}
-              title="Emission Dashboard"
-              description="Visualize company emissions in real-time. Track progress against reduction targets with interactive charts."
+              title="Emissions Dashboard"
+              description="Companies can track emissions across operations and reporting periods."
               delay={0.2}
             />
             <FeatureCard 
-              icon={<DatabaseIcon className="w-6 h-6 text-primary" />}
+              icon={<Zap className="w-6 h-6 text-primary" />}
               title="Emission Factor Engine"
-              description="Access a centralized database of standard emission factors (EPA, DEFRA, etc.) automatically mapped to activities."
+              description="Apply emission factors automatically based on region, category, and reporting year."
               delay={0.3}
             />
             <FeatureCard 
               icon={<Calculator className="w-6 h-6 text-primary" />}
-              title="Scope 1, 2, 3 Calculator"
-              description="Pre-built calculation methodologies for all emission categories, compliant with the GHG Protocol."
+              title="Scope 1, 2, and 3 Calculations"
+              description="Built-in carbon accounting engine aligned with GHG Protocol standards."
               delay={0.4}
             />
             <FeatureCard 
               icon={<FileUp className="w-6 h-6 text-primary" />}
               title="Data Import via CSV"
-              description="Easily ingest activity data from existing systems. Map columns to our standardized format in seconds."
+              description="Upload activity data from spreadsheets or exported operational systems."
               delay={0.5}
             />
             <FeatureCard 
               icon={<FileText className="w-6 h-6 text-primary" />}
               title="Automated Reports"
-              description="Generate beautiful, audit-ready carbon footprint reports with a single click. Export to PDF or share securely."
+              description="Generate structured carbon footprint reports ready for ESG disclosures."
               delay={0.6}
+            />
+            <FeatureCard 
+              icon={<Lock className="w-6 h-6 text-primary" />}
+              title="Audit-Ready Factor Traceability"
+              description="Every emission factor used in calculations is recorded and traceable for reporting."
+              delay={0.7}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Measurement to Decarbonisation Section */}
+      <section className="py-24 bg-background relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">From measurement to decarbonisation</h2>
+            <p className="text-lg text-muted-foreground">Once emissions are calculated, understand where reductions can happen and track progress toward your goals.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <FeatureCard 
+              icon={<TrendingUp className="w-6 h-6 text-primary" />}
+              title="Identify Hotspots"
+              description="Identify emission hotspots across operations with detailed breakdowns."
+              delay={0.1}
+            />
+            <FeatureCard 
+              icon={<Zap className="w-6 h-6 text-primary" />}
+              title="Reduction Opportunities"
+              description="Highlight high-impact reduction opportunities based on your emissions profile."
+              delay={0.2}
+            />
+            <FeatureCard 
+              icon={<BarChart3 className="w-6 h-6 text-primary" />}
+              title="Compare Over Time"
+              description="Compare emissions across reporting periods to track trends."
+              delay={0.3}
+            />
+            <FeatureCard 
+              icon={<CheckCircle2 className="w-6 h-6 text-primary" />}
+              title="Track Progress"
+              description="Track progress toward reduction targets and monitor impact initiatives."
+              delay={0.4}
             />
           </div>
         </div>
@@ -308,18 +387,18 @@ export default function Landing() {
           <div className="grid md:grid-cols-3 gap-8">
             <AudienceCard 
               title="ESG Consultants"
-              items={["Manage multiple clients", "Standardize your methodology", "Deliver reports faster"]}
+              items={["Manage multiple client carbon inventories", "Streamline reporting workflows", "Standardize carbon accounting methodology"]}
               delay={0.1}
             />
             <AudienceCard 
               title="Sustainability Advisors"
-              items={["Focus on strategy, not math", "Access reliable emission factors", "Track reduction progress"]}
+              items={["Analyze emissions data effectively", "Support reduction strategies with data", "Track impact of sustainability initiatives"]}
               delay={0.2}
               featured
             />
             <AudienceCard 
-              title="Reporting Companies"
-              items={["Start your first inventory", "Centralize departmental data", "Ensure audit readiness"]}
+              title="Companies / SMEs"
+              items={["Track emissions internally", "Collaborate with consultants", "Prepare for ESG reporting"]}
               delay={0.3}
             />
           </div>
@@ -339,10 +418,10 @@ export default function Landing() {
             variants={fadeIn}
           >
             <h2 className="text-3xl md:text-5xl font-display font-bold text-primary-foreground mb-6">
-              Get early access to CarbonOps
+              Join early access
             </h2>
             <p className="text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto">
-              We are actively building the platform. Join the waitlist to be among the first to simplify your carbon accounting workflow.
+              Carbon Pilot is currently in development. Early users help shape the product and get access before the full launch. Join the waitlist if you're a consultant or company ready to simplify your carbon accounting.
             </p>
 
             <WaitlistForm />
@@ -354,8 +433,8 @@ export default function Landing() {
       <section id="contact" className="py-24 bg-background border-t border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-display font-bold mb-4">Have questions?</h2>
-            <p className="text-muted-foreground">Send us a message and we'll get back to you.</p>
+            <h2 className="text-3xl font-display font-bold mb-4">Get in touch</h2>
+            <p className="text-muted-foreground">Have questions? Want to learn more? Use this form to ask questions, request a conversation, or join early access.</p>
           </div>
           
           <ContactForm />
@@ -366,9 +445,9 @@ export default function Landing() {
       <footer className="bg-foreground py-12 text-center text-background/60">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Leaf className="w-5 h-5 text-primary" />
-          <span className="font-display font-bold text-xl text-background">CarbonOps</span>
+          <span className="font-display font-bold text-xl text-background">Carbon Pilot</span>
         </div>
-        <p>© {new Date().getFullYear()} CarbonOps. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Carbon Pilot. All rights reserved.</p>
       </footer>
     </div>
   );
